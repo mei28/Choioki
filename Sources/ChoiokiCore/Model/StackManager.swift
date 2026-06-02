@@ -13,7 +13,7 @@ public final class StackManager {
 
     public init(rootDirectory: URL) {
         self.rootDirectory = rootDirectory
-        let stack = ShelfStack(name: "1", store: ItemStore(rootDirectory: rootDirectory))
+        let stack = ShelfStack(store: ItemStore(rootDirectory: rootDirectory))
         self.stacks = [stack]
         self.activeStackID = stack.id
     }
@@ -27,8 +27,8 @@ public final class StackManager {
 
     /// 新しいスタックを追加し、それをアクティブにする。
     @discardableResult
-    public func addStack(name: String) -> ShelfStack {
-        let stack = ShelfStack(name: name, store: ItemStore(rootDirectory: rootDirectory))
+    public func addStack() -> ShelfStack {
+        let stack = ShelfStack(store: ItemStore(rootDirectory: rootDirectory))
         stacks.append(stack)
         activeStackID = stack.id
         return stack
@@ -48,7 +48,7 @@ public final class StackManager {
         stacks.remove(at: index)
 
         if stacks.isEmpty {
-            let stack = ShelfStack(name: "1", store: ItemStore(rootDirectory: rootDirectory))
+            let stack = ShelfStack(store: ItemStore(rootDirectory: rootDirectory))
             stacks = [stack]
             activeStackID = stack.id
         } else if activeStackID == id {

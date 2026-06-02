@@ -8,7 +8,7 @@ import SwiftUI
 final class StatusItemController: NSObject {
     private let statusItem: NSStatusItem
     private let popover: NSPopover
-    private let viewModel = ShelfViewModel(store: ShelfStoreFactory.makeDefault())
+    private let viewModel = ShelfViewModel(manager: ShelfStoreFactory.makeDefault())
 
     override init() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)

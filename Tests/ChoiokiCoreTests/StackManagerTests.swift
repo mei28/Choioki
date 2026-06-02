@@ -24,7 +24,7 @@ import Foundation
         let manager = StackManager(rootDirectory: try makeTempRoot())
         let first = manager.activeStackID
 
-        let second = manager.addStack(name: "2")
+        let second = manager.addStack()
 
         #expect(manager.stacks.count == 2)
         #expect(manager.activeStackID == second.id)
@@ -37,7 +37,7 @@ import Foundation
         let first = manager.activeStackID
         manager.add(text: "A-1") // first スタックへ
 
-        let second = manager.addStack(name: "2") // アクティブ化
+        let second = manager.addStack() // アクティブ化
         manager.add(text: "B-1") // second スタックへ
 
         #expect(manager.activeStack.id == second.id)
@@ -52,7 +52,7 @@ import Foundation
     func removeNonActiveStackKeepsActive() throws {
         let manager = StackManager(rootDirectory: try makeTempRoot())
         let first = manager.activeStackID
-        let second = manager.addStack(name: "2")
+        let second = manager.addStack()
         manager.selectStack(id: first)
 
         try manager.removeStack(id: second.id)
@@ -65,7 +65,7 @@ import Foundation
     func removeActiveStackMovesActive() throws {
         let manager = StackManager(rootDirectory: try makeTempRoot())
         let first = manager.activeStackID
-        let second = manager.addStack(name: "2") // active = second
+        let second = manager.addStack() // active = second
 
         try manager.removeStack(id: second.id)
 

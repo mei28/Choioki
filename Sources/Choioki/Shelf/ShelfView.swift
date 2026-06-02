@@ -12,6 +12,7 @@ struct ShelfView: View {
     var body: some View {
         VStack(spacing: 0) {
             header
+            tabBar
             Divider().opacity(0.5)
             content
         }
@@ -57,14 +58,6 @@ struct ShelfView: View {
         HStack(spacing: 6) {
             Text("Choioki")
                 .font(.subheadline.weight(.semibold))
-            if !viewModel.items.isEmpty {
-                Text("\(viewModel.items.count)")
-                    .font(.caption2.weight(.semibold))
-                    .monospacedDigit()
-                    .padding(.horizontal, 6)
-                    .padding(.vertical, 2)
-                    .background(Capsule().fill(.quaternary))
-            }
             Spacer()
             if !viewModel.items.isEmpty {
                 Button {
@@ -74,7 +67,7 @@ struct ShelfView: View {
                 }
                 .buttonStyle(.borderless)
                 .help("全消去")
-                .confirmationDialog("シェルフを空にしますか？", isPresented: $showClearConfirmation) {
+                .confirmationDialog("このスタックを空にしますか？", isPresented: $showClearConfirmation) {
                     Button("全消去", role: .destructive) { clearAll() }
                     Button("キャンセル", role: .cancel) {}
                 }
@@ -82,6 +75,71 @@ struct ShelfView: View {
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 10)
+    }
+
+    // MARK: - タブ（スタック切替）
+
+    private var tabBar: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 8) {
+                ForEach(viewModel.stacks) { tab in
+                    tabChip(tab)
+                }
+                addTabButton
+            }
+            .padding(.horizontal, 12)
+            .padding(.top, 8)
+            .padding(.bottom, 8)
+        }
+    }
+
+    /// タブ。本体は位置番号（左から 1..N）。件数は角の小バッジで番号と区別する。
+    private func tabChip(_ tab: StackTab) -> some View {
+        let isActive = tab.id == viewModel.activeStackID
+        return Button {
+            viewModel.selectStack(tab.id)
+        } label: {
+            Text(tab.name)
+                .font(.caption.weight(isActive ? .semibold : .regular))
+                .padding(.horizontal, 11)
+                .padding(.vertical, 4)
+                .background(
+                    Capsule().fill(isActive ? Color.accentColor.opacity(0.25)
+                                            : Color.secondary.opacity(0.12))
+                )
+                .overlay(alignment: .topTrailing) {
+                    if tab.count > 0 {
+                        Text("\(tab.count)")
+                            .font(.system(size: 9, weight: .bold))
+                            .monospacedDigit()
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 3)
+                            .frame(minWidth: 15, minHeight: 15)
+                            .background(Capsule().fill(Color.secondary))
+                            .offset(x: 7, y: -6)
+                    }
+                }
+        }
+        .buttonStyle(.plain)
+        .contextMenu {
+            Button("このスタックを削除", role: .destructive) {
+                deleteStack(tab.id)
+            }
+        }
+    }
+
+    private var addTabButton: some View {
+        Button {
+            viewModel.addStack()
+        } label: {
+            Image(systemName: "plus")
+                .font(.caption.weight(.semibold))
+                .padding(.horizontal, 8)
+                .padding(.vertical, 4)
+                .background(Capsule().fill(Color.secondary.opacity(0.12)))
+        }
+        .buttonStyle(.plain)
+        .help("新しいスタック")
     }
 
     @ViewBuilder
@@ -107,12 +165,21 @@ struct ShelfView: View {
         }
     }
 
-    /// 全消去。
+    /// アクティブスタックを全消去。
     private func clearAll() {
         do {
             try viewModel.removeAll()
         } catch {
             NSLog("Choioki: failed to clear shelf: \(error)")
+        }
+    }
+
+    /// スタックを削除（最低1スタックは Core が維持）。
+    private func deleteStack(_ id: UUID) {
+        do {
+            try viewModel.removeStack(id)
+        } catch {
+            NSLog("Choioki: failed to remove stack: \(error)")
         }
     }
 

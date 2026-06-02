@@ -16,8 +16,8 @@ final class ShelfCollectionItem: NSCollectionViewItem {
         view = container
     }
 
-    func configure(with item: ShelfItem) {
-        let root = ShelfItemView(item: item)
+    func configure(with item: ShelfItem, onDelete: @escaping () -> Void) {
+        let root = ShelfItemView(item: item, onDelete: onDelete)
         if let hostingView {
             hostingView.rootView = root
         } else {

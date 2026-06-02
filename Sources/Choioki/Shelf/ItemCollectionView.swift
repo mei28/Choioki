@@ -2,24 +2,36 @@ import SwiftUI
 import AppKit
 import ChoiokiCore
 
-/// シェルフのアイテム一覧。複数選択＋複数同時ドラッグアウトのため NSCollectionView を用いる。
+/// Finder へのドラッグを常にコピーに固定し、Delete キーで選択削除を通知する NSCollectionView。
 ///
-/// クリック/⌘/⇧ で複数選択し、選択タイルをまとめて Finder へドラッグできる。
-/// 各アイテムはファイルプロミス（NSFilePromiseProvider）として渡し、ドロップ先確定時にコピーする。
-/// Finder へのドラッグを常にコピー扱いに固定する NSCollectionView。
-///
-/// ファイル URL を直接渡すと、同一ボリュームでは Finder が move を選び、
-/// シェルフの一時ファイルを移動（＝削除）してしまう。source operation mask を
-/// .copy に固定して、常にコピー・元はシェルフに残す（CLAUDE.md 3.2）を保証する。
+/// ファイル URL を直接渡すと、同一ボリュームでは Finder が move を選び、シェルフの一時ファイルを
+/// 移動（＝削除）してしまう。source operation mask を .copy に固定し、常にコピー・元はシェルフに
+/// 残す（CLAUDE.md 3.2）を保証する。
 final class CopyingCollectionView: NSCollectionView {
+    /// Delete / Forward-Delete 押下時に、選択中の indexPath を通知する。
+    var onDeleteKey: ((Set<IndexPath>) -> Void)?
+
     override func draggingSession(_ session: NSDraggingSession,
                                   sourceOperationMaskFor context: NSDraggingContext) -> NSDragOperation {
         .copy
     }
+
+    override func keyDown(with event: NSEvent) {
+        // 51 = Delete(Backspace), 117 = Forward Delete
+        if (event.keyCode == 51 || event.keyCode == 117), !selectionIndexPaths.isEmpty {
+            onDeleteKey?(selectionIndexPaths)
+            return
+        }
+        super.keyDown(with: event)
+    }
 }
 
+/// シェルフのアイテム一覧。複数選択＋複数同時ドラッグアウト＋選択削除のため NSCollectionView を用いる。
+/// クリック/⌘/⇧ で複数選択し、選択タイルをまとめて Finder へドラッグ、または Delete で削除できる。
 struct ItemCollectionView: NSViewRepresentable {
     let items: [ShelfItem]
+    /// 選択削除されたアイテムの id を親へ通知する。
+    let onDelete: ([UUID]) -> Void
 
     func makeCoordinator() -> Coordinator { Coordinator() }
 
@@ -48,18 +60,34 @@ struct ItemCollectionView: NSViewRepresentable {
         scrollView.drawsBackground = false
         scrollView.hasVerticalScroller = true
 
-        context.coordinator.items = items
+        let coordinator = context.coordinator
+        coordinator.items = items
+        coordinator.onDelete = onDelete
+        collectionView.onDeleteKey = { [coordinator] indexPaths in
+            coordinator.deleteSelected(indexPaths)
+        }
         return scrollView
     }
 
     func updateNSView(_ scrollView: NSScrollView, context: Context) {
         context.coordinator.items = items
+        context.coordinator.onDelete = onDelete
         (scrollView.documentView as? NSCollectionView)?.reloadData()
     }
 
     @MainActor
     final class Coordinator: NSObject, NSCollectionViewDataSource, NSCollectionViewDelegate {
         var items: [ShelfItem] = []
+        var onDelete: (([UUID]) -> Void)?
+
+        /// 選択中の indexPath をアイテム id に変換して削除を通知する。
+        func deleteSelected(_ indexPaths: Set<IndexPath>) {
+            let ids = indexPaths.compactMap { indexPath -> UUID? in
+                guard indexPath.item < items.count else { return nil }
+                return items[indexPath.item].id
+            }
+            onDelete?(ids)
+        }
 
         func collectionView(_ collectionView: NSCollectionView,
                             numberOfItemsInSection section: Int) -> Int {
@@ -70,7 +98,10 @@ struct ItemCollectionView: NSViewRepresentable {
                             itemForRepresentedObjectAt indexPath: IndexPath) -> NSCollectionViewItem {
             let item = collectionView.makeItem(withIdentifier: ShelfCollectionItem.identifier,
                                                for: indexPath) as! ShelfCollectionItem
-            item.configure(with: items[indexPath.item])
+            let shelfItem = items[indexPath.item]
+            item.configure(with: shelfItem) { [weak self] in
+                self?.onDelete?([shelfItem.id])
+            }
             return item
         }
 

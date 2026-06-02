@@ -8,8 +8,11 @@ import ChoiokiCore
 /// 生成できない種別は種別アイコンへフォールバックする。
 struct ShelfItemView: View {
     let item: ShelfItem
+    /// 個別削除（ホバー時の×ボタン）。NSCollectionView 側の削除パスに繋ぐ。
+    var onDelete: (() -> Void)?
 
     @State private var thumbnail: NSImage?
+    @State private var isHovering = false
 
     var body: some View {
         VStack(spacing: 6) {
@@ -26,6 +29,20 @@ struct ShelfItemView: View {
             RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .fill(.background.opacity(0.5))
         )
+        .overlay(alignment: .topTrailing) {
+            if isHovering, let onDelete {
+                Button(action: onDelete) {
+                    Image(systemName: "xmark.circle.fill")
+                        .font(.system(size: 16))
+                        .symbolRenderingMode(.palette)
+                        .foregroundStyle(.white, .secondary)
+                }
+                .buttonStyle(.plain)
+                .help("削除")
+                .padding(2)
+            }
+        }
+        .onHover { isHovering = $0 }
         // ドラッグアウトは NSCollectionView 側（複数同時対応）が担当する。
         .task(id: item.id) {
             // セル再利用で前のアイテムのサムネが残らないよう一旦クリアしてから読み込む。

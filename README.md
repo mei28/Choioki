@@ -21,26 +21,29 @@ together to a new place.
 ## Requirements
 
 - macOS 26 (Tahoe) or later
-- To build: Xcode 26 / Swift 6.3 and [`just`](https://github.com/casey/just)
 
-## Build and run
+## Install
+
+Download `Choioki.dmg` from the Releases page, open it, and drag Choioki into
+Applications. The app is ad-hoc signed and not notarized, so on first launch
+macOS Gatekeeper asks you to confirm: right-click the app and choose Open (or
+allow it under System Settings > Privacy & Security). After the first launch it
+opens normally.
+
+## Build from source
+
+Requires Xcode 26 / Swift 6.3 and [`just`](https://github.com/casey/just).
 
 ```sh
 just test     # run unit tests
 just build    # debug build
-just run      # launch the app (resides in the menu bar; Ctrl-C to stop)
+just run      # launch from source (resides in the menu bar; Ctrl-C to stop)
+just bundle   # release build -> dist/Choioki.app (ad-hoc signed)
+just dist     # also package dist/Choioki.dmg for distribution
 ```
 
-## Create a distributable app
-
-```sh
-just bundle   # release build, assembles dist/Choioki.app (ad-hoc signed)
-open dist/Choioki.app
-```
-
-The app is ad-hoc signed and not notarized. When downloaded from the internet,
-macOS Gatekeeper shows a warning. Right-click the app and choose Open, or allow
-it under System Settings > Privacy & Security.
+Note: localization is read from the bundled `.app`, so `just run` shows the
+English source strings; build with `just bundle` to see the system language.
 
 ## Usage
 

@@ -39,3 +39,13 @@ bundle:
     cp Packaging/ja.lproj/Localizable.strings dist/Choioki.app/Contents/Resources/ja.lproj/
     codesign --force --sign - dist/Choioki.app
     @echo "dist/Choioki.app を作成しました（open dist/Choioki.app で起動）"
+
+# 配布用 .dmg を作成（Applications へのドラッグ用エイリアス付き）
+dist: bundle
+    rm -rf dist/dmg dist/Choioki.dmg
+    mkdir -p dist/dmg
+    cp -R dist/Choioki.app dist/dmg/
+    ln -s /Applications dist/dmg/Applications
+    hdiutil create -volname Choioki -srcfolder dist/dmg -ov -format UDZO dist/Choioki.dmg
+    rm -rf dist/dmg
+    @echo "dist/Choioki.dmg を作成しました"

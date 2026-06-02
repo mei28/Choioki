@@ -20,26 +20,28 @@ English: [README.md](README.md)
 ## 必要環境
 
 - macOS 26 (Tahoe) 以降
-- ビルド: Xcode 26 / Swift 6.3 と [`just`](https://github.com/casey/just)
 
-## ビルドと実行
+## インストール
+
+Releases ページから `Choioki.dmg` をダウンロードして開き、Choioki を Applications
+へドラッグします。`.app` は自己署名（ad-hoc）で公証はしていないため、初回起動時に
+Gatekeeper が確認を求めます。アプリを右クリックして「開く」を選ぶ（またはシステム
+設定 > プライバシーとセキュリティ から許可）してください。次回以降は通常どおり開けます。
+
+## ソースからビルド
+
+Xcode 26 / Swift 6.3 と [`just`](https://github.com/casey/just) が必要です。
 
 ```sh
 just test     # ユニットテスト
 just build    # デバッグビルド
-just run      # 起動（メニューバーに常駐。停止は Ctrl-C）
+just run      # ソースから起動（メニューバーに常駐。停止は Ctrl-C）
+just bundle   # リリースビルドし dist/Choioki.app を作成（自己署名 / ad-hoc）
+just dist     # 配布用 dist/Choioki.dmg も作成
 ```
 
-## 配布用アプリの作成
-
-```sh
-just bundle   # リリースビルドし dist/Choioki.app を組み立てる（自己署名 / ad-hoc）
-open dist/Choioki.app
-```
-
-`.app` は自己署名（ad-hoc）で公証はしていません。インターネット経由でダウンロード
-すると Gatekeeper が警告します。アプリを右クリックして「開く」を選ぶか、システム
-設定 > プライバシーとセキュリティ から許可してください。
+補足: 翻訳はバンドルした `.app` から読むため、`just run` では英語のソース文字列が
+表示されます。システムの言語で見るには `just bundle` でビルドしてください。
 
 ## 使い方
 

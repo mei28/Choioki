@@ -25,6 +25,23 @@ struct ShelfItemView: View {
             RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .fill(.background.opacity(0.5))
         )
+        .onDrag { makeItemProvider() }
+    }
+
+    /// ドラッグアウト時に渡す内容。file/image はファイル本体、text/url は文字列。
+    /// 出力先へはコピーされ、シェルフ側のアイテムは削除しない（MVP は常にコピー）。
+    private func makeItemProvider() -> NSItemProvider {
+        switch item.kind {
+        case .file, .image:
+            // file/image は store により必ず fileURL を持つ（不変条件）。
+            guard let fileURL = item.fileURL,
+                  let provider = NSItemProvider(contentsOf: fileURL) else {
+                return NSItemProvider()
+            }
+            return provider
+        case .text, .url:
+            return NSItemProvider(object: (item.text ?? "") as NSString)
+        }
     }
 
     private var symbolName: String {

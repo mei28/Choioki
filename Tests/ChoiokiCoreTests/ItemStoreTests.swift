@@ -41,4 +41,43 @@ import Foundation
         let copiedContents = try String(contentsOf: copied, encoding: .utf8)
         #expect(copiedContents == "ちょい置き")
     }
+
+    @Test("add したアイテムは items に追加順で列挙される")
+    func addedItemsAreListed() throws {
+        let store = ItemStore(rootDirectory: try makeTempRoot())
+        #expect(store.items.isEmpty)
+
+        let first = try store.add(fileURL: try makeSourceFile(name: "a.txt", contents: "a"))
+        let second = try store.add(fileURL: try makeSourceFile(name: "b.txt", contents: "b"))
+
+        #expect(store.items.map(\.id) == [first.id, second.id])
+    }
+
+    @Test("remove(id:) はアイテムと実ファイルを削除する")
+    func removeDeletesItemAndFile() throws {
+        let store = ItemStore(rootDirectory: try makeTempRoot())
+        let keep = try store.add(fileURL: try makeSourceFile(name: "keep.txt", contents: "keep"))
+        let drop = try store.add(fileURL: try makeSourceFile(name: "drop.txt", contents: "drop"))
+        let dropFile = try #require(drop.fileURL)
+
+        try store.remove(id: drop.id)
+
+        // items から消え、もう一方は残る
+        #expect(store.items.map(\.id) == [keep.id])
+        // 実ファイルも消えている
+        #expect(!FileManager.default.fileExists(atPath: dropFile.path))
+    }
+
+    @Test("removeAll() は全アイテムと実ファイルを削除する")
+    func removeAllClearsEverything() throws {
+        let store = ItemStore(rootDirectory: try makeTempRoot())
+        let a = try store.add(fileURL: try makeSourceFile(name: "a.txt", contents: "a"))
+        _ = try store.add(fileURL: try makeSourceFile(name: "b.txt", contents: "b"))
+        let aFile = try #require(a.fileURL)
+
+        try store.removeAll()
+
+        #expect(store.items.isEmpty)
+        #expect(!FileManager.default.fileExists(atPath: aFile.path))
+    }
 }

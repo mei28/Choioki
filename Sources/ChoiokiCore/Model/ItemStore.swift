@@ -8,6 +8,9 @@ public final class ItemStore {
     /// シェルフの保存ルート。各アイテムはこの配下の `<uuid>/` に入る。
     private let rootDirectory: URL
 
+    /// 現在シェルフにあるアイテム。追加順（古い→新しい）。
+    public private(set) var items: [ShelfItem] = []
+
     public init(rootDirectory: URL) {
         self.rootDirectory = rootDirectory
     }
@@ -22,6 +25,24 @@ public final class ItemStore {
         let destination = itemDirectory.appendingPathComponent(fileURL.lastPathComponent)
         try FileManager.default.copyItem(at: fileURL, to: destination)
 
-        return ShelfItem(id: id, fileURL: destination)
+        let item = ShelfItem(id: id, fileURL: destination)
+        items.append(item)
+        return item
+    }
+
+    /// 指定 ID のアイテムを items から外し、その固有ディレクトリごと削除する。
+    public func remove(id: UUID) throws {
+        let itemDirectory = rootDirectory.appendingPathComponent(id.uuidString, isDirectory: true)
+        try FileManager.default.removeItem(at: itemDirectory)
+        items.removeAll { $0.id == id }
+    }
+
+    /// 全アイテムを削除する（個別 remove と同じ後始末を全件に適用）。
+    public func removeAll() throws {
+        for item in items {
+            let itemDirectory = rootDirectory.appendingPathComponent(item.id.uuidString, isDirectory: true)
+            try FileManager.default.removeItem(at: itemDirectory)
+        }
+        items.removeAll()
     }
 }

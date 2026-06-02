@@ -1,19 +1,20 @@
 import SwiftUI
+import AppKit
 import ChoiokiCore
 
 /// シェルフの個々のアイテムタイル。
 ///
-/// Milestone B: 種別アイコン + 表示名のみ。
-/// サムネイル(QuickLook)・削除ボタンは後続の段階で追加する。
+/// サムネイル(QuickLook)が生成できれば中身プレビューを表示し、
+/// 生成できない種別は種別アイコンへフォールバックする。
 struct ShelfItemView: View {
     let item: ShelfItem
 
+    @State private var thumbnail: NSImage?
+
     var body: some View {
         VStack(spacing: 6) {
-            Image(systemName: symbolName)
-                .font(.system(size: 26, weight: .light))
-                .frame(height: 38)
-                .foregroundStyle(.secondary)
+            preview
+                .frame(width: 48, height: 44)
             Text(item.displayName)
                 .font(.caption)
                 .lineLimit(1)
@@ -25,22 +26,29 @@ struct ShelfItemView: View {
             RoundedRectangle(cornerRadius: 10, style: .continuous)
                 .fill(.background.opacity(0.5))
         )
-        .onDrag { makeItemProvider() }
+        // ドラッグアウトは NSCollectionView 側（複数同時対応）が担当する。
+        .task(id: item.id) {
+            // セル再利用で前のアイテムのサムネが残らないよう一旦クリアしてから読み込む。
+            thumbnail = nil
+            thumbnail = await ThumbnailProvider.shared.thumbnail(
+                for: item,
+                size: CGSize(width: 64, height: 64),
+                scale: 2
+            )
+        }
     }
 
-    /// ドラッグアウト時に渡す内容。file/image はファイル本体、text/url は文字列。
-    /// 出力先へはコピーされ、シェルフ側のアイテムは削除しない（MVP は常にコピー）。
-    private func makeItemProvider() -> NSItemProvider {
-        switch item.kind {
-        case .file, .image:
-            // file/image は store により必ず fileURL を持つ（不変条件）。
-            guard let fileURL = item.fileURL,
-                  let provider = NSItemProvider(contentsOf: fileURL) else {
-                return NSItemProvider()
-            }
-            return provider
-        case .text, .url:
-            return NSItemProvider(object: (item.text ?? "") as NSString)
+    @ViewBuilder
+    private var preview: some View {
+        if let thumbnail {
+            Image(nsImage: thumbnail)
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+        } else {
+            Image(systemName: symbolName)
+                .font(.system(size: 26, weight: .light))
+                .foregroundStyle(.secondary)
         }
     }
 

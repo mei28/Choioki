@@ -1,5 +1,6 @@
 import Foundation
 import Observation
+import UniformTypeIdentifiers
 import ChoiokiCore
 
 /// タブ表示用のスタック情報（id / 名前 / 件数）。
@@ -35,6 +36,45 @@ final class ShelfViewModel {
         self.items = manager.activeStack.items
         self.activeStackID = manager.activeStackID
         self.stacks = Self.tabs(from: manager)
+    }
+
+    // MARK: - ドロップ受け取り
+
+    /// ドロップされた provider 群からファイルを取り込む。
+    ///
+    /// public.file-url を直接読むことで「元のファイルパス（＝元の名前）」を得る。
+    /// SwiftUI の Transferable URL 取り込みは一時コピーになり、名前衝突時に時刻接尾辞が
+    /// 付いてしまうため使わない。
+    func handleDrop(_ providers: [NSItemProvider]) -> Bool {
+        var handled = false
+        for provider in providers where provider.hasItemConformingToTypeIdentifier(UTType.fileURL.identifier) {
+            handled = true
+            provider.loadItem(forTypeIdentifier: UTType.fileURL.identifier) { [weak self] item, _ in
+                let url: URL?
+                if let data = item as? Data {
+                    url = URL(dataRepresentation: data, relativeTo: nil)
+                } else if let direct = item as? URL {
+                    url = direct
+                } else if let ns = item as? NSURL {
+                    url = ns as URL
+                } else {
+                    url = nil
+                }
+                guard let url else { return }
+                Task { @MainActor [weak self] in
+                    self?.addDroppedFile(url)
+                }
+            }
+        }
+        return handled
+    }
+
+    private func addDroppedFile(_ url: URL) {
+        do {
+            try addFile(url)
+        } catch {
+            NSLog("Choioki: failed to add \(url.lastPathComponent): \(error)")
+        }
     }
 
     // MARK: - アイテム操作（アクティブスタックに作用）

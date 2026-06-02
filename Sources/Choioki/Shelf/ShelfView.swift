@@ -1,4 +1,5 @@
 import SwiftUI
+import UniformTypeIdentifiers
 import ChoiokiCore
 
 /// シェルフ本体。ポップオーバー内に表示する。
@@ -18,10 +19,14 @@ struct ShelfView: View {
         }
         .frame(width: 300, height: 360)
         .background(.regularMaterial) // すりガラス（CLAUDE.md 6.2）
-        .dropDestination(for: URL.self) { urls, _ in
-            handleDrop(urls)
-        } isTargeted: { targeted in
-            viewModel.isTargeted = targeted
+        .onDrop(
+            of: [.fileURL],
+            isTargeted: Binding(
+                get: { viewModel.isTargeted },
+                set: { viewModel.isTargeted = $0 }
+            )
+        ) { providers in
+            viewModel.handleDrop(providers)
         }
         .overlay {
             // ドロップ受付中はアクセントカラーで枠を発光（CLAUDE.md 6.4）
@@ -33,23 +38,6 @@ struct ShelfView: View {
         }
         .animation(.spring(duration: 0.25), value: viewModel.isTargeted)
         .animation(.spring(duration: 0.25), value: viewModel.items.count)
-    }
-
-    // MARK: - ドロップ処理
-
-    /// ファイル URL のみ受け取り、ストアへコピーする。
-    /// 失敗は握りつぶさず NSLog に明示する（fail fast の方針に沿う）。
-    private func handleDrop(_ urls: [URL]) -> Bool {
-        var added = false
-        for url in urls where url.isFileURL {
-            do {
-                try viewModel.addFile(url)
-                added = true
-            } catch {
-                NSLog("Choioki: failed to add \(url.lastPathComponent): \(error)")
-            }
-        }
-        return added
     }
 
     // MARK: - サブビュー

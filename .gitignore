@@ -20,3 +20,7 @@ DerivedData/
 
 # Claude Code のローカル設定（マシン固有）
 .claude/settings.local.json
+
+# 個人用（公開しない）: 仕様書・メモ
+CLAUDE.md
+TODO.md

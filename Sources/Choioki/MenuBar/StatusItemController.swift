@@ -8,6 +8,7 @@ import SwiftUI
 final class StatusItemController: NSObject {
     private let statusItem: NSStatusItem
     private let popover: NSPopover
+    private let viewModel = ShelfViewModel(store: ShelfStoreFactory.makeDefault())
 
     override init() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
@@ -19,9 +20,11 @@ final class StatusItemController: NSObject {
     }
 
     private func configurePopover() {
-        popover.behavior = .transient // ポップオーバー外をクリックすると閉じる
+        // Finder からドラッグして入れる動線を成立させるため、外側クリックでは閉じない。
+        // （.transient だと Finder を掴んだ瞬間に閉じてしまう）。閉じるのはアイコン再クリック。
+        popover.behavior = .applicationDefined
         popover.contentSize = NSSize(width: 300, height: 360)
-        popover.contentViewController = NSHostingController(rootView: ShelfView())
+        popover.contentViewController = NSHostingController(rootView: ShelfView(viewModel: viewModel))
     }
 
     private func configureStatusButton() {

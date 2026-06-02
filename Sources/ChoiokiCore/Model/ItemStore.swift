@@ -25,7 +25,23 @@ public final class ItemStore {
         let destination = itemDirectory.appendingPathComponent(fileURL.lastPathComponent)
         try FileManager.default.copyItem(at: fileURL, to: destination)
 
-        let item = ShelfItem(id: id, fileURL: destination)
+        let item = ShelfItem(id: id, kind: .forFile(destination), fileURL: destination)
+        items.append(item)
+        return item
+    }
+
+    /// テキストをメタデータとして追加する（ファイル化しない）。
+    @discardableResult
+    public func add(text: String) -> ShelfItem {
+        let item = ShelfItem(id: UUID(), kind: .text, text: text)
+        items.append(item)
+        return item
+    }
+
+    /// URL をメタデータ（絶対文字列）として追加する（ファイル化しない）。
+    @discardableResult
+    public func add(url: URL) -> ShelfItem {
+        let item = ShelfItem(id: UUID(), kind: .url, text: url.absoluteString)
         items.append(item)
         return item
     }

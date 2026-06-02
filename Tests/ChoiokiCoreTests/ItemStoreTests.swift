@@ -80,4 +80,37 @@ import Foundation
         #expect(store.items.isEmpty)
         #expect(!FileManager.default.fileExists(atPath: aFile.path))
     }
+
+    @Test("画像ファイルを add すると kind は .image")
+    func addImageFileSetsImageKind() throws {
+        let store = ItemStore(rootDirectory: try makeTempRoot())
+        let item = try store.add(fileURL: try makeSourceFile(name: "pic.png", contents: "x"))
+        #expect(item.kind == .image)
+    }
+
+    @Test("画像以外のファイルを add すると kind は .file")
+    func addNonImageFileSetsFileKind() throws {
+        let store = ItemStore(rootDirectory: try makeTempRoot())
+        let item = try store.add(fileURL: try makeSourceFile(name: "doc.txt", contents: "x"))
+        #expect(item.kind == .file)
+    }
+
+    @Test("add(text:) は kind .text のアイテムを作り、ファイル化しない")
+    func addTextStoresMetadataOnly() throws {
+        let store = ItemStore(rootDirectory: try makeTempRoot())
+        let item = store.add(text: "メモ")
+        #expect(item.kind == .text)
+        #expect(item.text == "メモ")
+        #expect(item.fileURL == nil)
+        #expect(store.items.map(\.id) == [item.id])
+    }
+
+    @Test("add(url:) は kind .url のアイテムを作り、文字列として保持する")
+    func addURLStoresAbsoluteString() throws {
+        let store = ItemStore(rootDirectory: try makeTempRoot())
+        let item = store.add(url: URL(string: "https://example.com/page")!)
+        #expect(item.kind == .url)
+        #expect(item.text == "https://example.com/page")
+        #expect(item.fileURL == nil)
+    }
 }

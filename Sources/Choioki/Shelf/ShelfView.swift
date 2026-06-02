@@ -76,21 +76,8 @@ struct ShelfView: View {
         if viewModel.items.isEmpty {
             emptyState
         } else {
-            itemGrid
-        }
-    }
-
-    private var itemGrid: some View {
-        ScrollView {
-            LazyVGrid(
-                columns: [GridItem(.adaptive(minimum: 80), spacing: 10)],
-                spacing: 10
-            ) {
-                ForEach(viewModel.items) { item in
-                    ShelfItemView(item: item)
-                }
-            }
-            .padding(12)
+            // 複数選択＋複数同時ドラッグアウトのため AppKit の NSCollectionView を使う。
+            ItemCollectionView(items: viewModel.items)
         }
     }
 

@@ -31,11 +31,22 @@ final class StatusItemController: NSObject {
         guard let button = statusItem.button else { return }
         button.image = NSImage(systemSymbolName: "tray.full", accessibilityDescription: "Choioki")
         button.image?.isTemplate = true // メニューバーの配色に同化させる
-        button.action = #selector(togglePopover)
+        button.action = #selector(handleClick)
         button.target = self
+        // 左クリック: シェルフ開閉 / 右クリック: 終了メニュー
+        button.sendAction(on: [.leftMouseUp, .rightMouseUp])
     }
 
-    @objc private func togglePopover() {
+    @objc private func handleClick() {
+        let isRightClick = NSApp.currentEvent?.type == .rightMouseUp
+        if isRightClick {
+            showContextMenu()
+        } else {
+            togglePopover()
+        }
+    }
+
+    private func togglePopover() {
         guard let button = statusItem.button else { return }
         if popover.isShown {
             popover.performClose(nil)
@@ -43,5 +54,16 @@ final class StatusItemController: NSObject {
             popover.show(relativeTo: button.bounds, of: button, preferredEdge: .minY)
             popover.contentViewController?.view.window?.makeKey()
         }
+    }
+
+    /// 右クリック時の終了メニュー。Dock アイコンを出さない常駐アプリなので終了手段が必要。
+    private func showContextMenu() {
+        let menu = NSMenu()
+        menu.addItem(withTitle: "Choioki を終了", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+
+        // menu を一時的に割り当ててクリックで表示し、左クリック動作を壊さないよう即解除する。
+        statusItem.menu = menu
+        statusItem.button?.performClick(nil)
+        statusItem.menu = nil
     }
 }

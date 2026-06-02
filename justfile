@@ -26,6 +26,13 @@ clean:
     swift package clean
     rm -rf dist
 
-# 配布用 .app バンドルを作成（実装はステップ8で追加予定）
+# 配布用 .app バンドルを作成（自己署名 / ad-hoc）
 bundle:
-    @echo "bundle レシピは .app 化のステップで実装します"
+    swift build -c release
+    rm -rf dist/Choioki.app
+    mkdir -p dist/Choioki.app/Contents/MacOS
+    mkdir -p dist/Choioki.app/Contents/Resources
+    cp .build/release/Choioki dist/Choioki.app/Contents/MacOS/Choioki
+    cp Packaging/Info.plist dist/Choioki.app/Contents/Info.plist
+    codesign --force --sign - dist/Choioki.app
+    @echo "dist/Choioki.app を作成しました（open dist/Choioki.app で起動）"

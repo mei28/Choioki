@@ -67,3 +67,7 @@ English source strings; build with `just bundle` to see the system language.
 
 Personal project. Items and stacks are kept in memory and a temporary folder;
 they reset when the app restarts.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

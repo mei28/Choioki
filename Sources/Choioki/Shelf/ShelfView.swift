@@ -54,10 +54,10 @@ struct ShelfView: View {
                     Image(systemName: "trash")
                 }
                 .buttonStyle(.borderless)
-                .help("全消去")
-                .confirmationDialog("このスタックを空にしますか？", isPresented: $showClearConfirmation) {
-                    Button("全消去", role: .destructive) { clearAll() }
-                    Button("キャンセル", role: .cancel) {}
+                .help("Clear all")
+                .confirmationDialog("Empty this stack?", isPresented: $showClearConfirmation) {
+                    Button("Clear all", role: .destructive) { clearAll() }
+                    Button("Cancel", role: .cancel) {}
                 }
             }
         }
@@ -110,7 +110,7 @@ struct ShelfView: View {
         }
         .buttonStyle(.plain)
         .contextMenu {
-            Button("このスタックを削除", role: .destructive) {
+            Button("Delete this stack", role: .destructive) {
                 deleteStack(tab.id)
             }
         }
@@ -127,7 +127,7 @@ struct ShelfView: View {
                 .background(Capsule().fill(Color.secondary.opacity(0.12)))
         }
         .buttonStyle(.plain)
-        .help("新しいスタック")
+        .help("New stack")
     }
 
     @ViewBuilder
@@ -176,7 +176,7 @@ struct ShelfView: View {
             Image(systemName: "tray.and.arrow.down")
                 .font(.system(size: 34, weight: .light))
                 .foregroundStyle(.secondary)
-            Text("ファイルをここにドロップ")
+            Text("Drop files here")
                 .font(.callout)
                 .foregroundStyle(.secondary)
         }

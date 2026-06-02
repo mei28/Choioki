@@ -59,7 +59,8 @@ final class StatusItemController: NSObject {
     /// 右クリック時の終了メニュー。Dock アイコンを出さない常駐アプリなので終了手段が必要。
     private func showContextMenu() {
         let menu = NSMenu()
-        menu.addItem(withTitle: "Choioki を終了", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        let quitTitle = NSLocalizedString("Quit Choioki", comment: "Quit menu item")
+        menu.addItem(withTitle: quitTitle, action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
 
         // menu を一時的に割り当ててクリックで表示し、左クリック動作を壊さないよう即解除する。
         statusItem.menu = menu

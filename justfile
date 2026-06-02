@@ -34,5 +34,8 @@ bundle:
     mkdir -p dist/Choioki.app/Contents/Resources
     cp .build/release/Choioki dist/Choioki.app/Contents/MacOS/Choioki
     cp Packaging/Info.plist dist/Choioki.app/Contents/Info.plist
+    mkdir -p dist/Choioki.app/Contents/Resources/en.lproj dist/Choioki.app/Contents/Resources/ja.lproj
+    cp Packaging/en.lproj/Localizable.strings dist/Choioki.app/Contents/Resources/en.lproj/
+    cp Packaging/ja.lproj/Localizable.strings dist/Choioki.app/Contents/Resources/ja.lproj/
     codesign --force --sign - dist/Choioki.app
     @echo "dist/Choioki.app を作成しました（open dist/Choioki.app で起動）"

@@ -10,6 +10,13 @@
     <string>com.mei28.choioki</string>
     <key>CFBundleExecutable</key>
     <string>Choioki</string>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleLocalizations</key>
+    <array>
+        <string>en</string>
+        <string>ja</string>
+    </array>
     <key>CFBundlePackageType</key>
     <string>APPL</string>
     <key>CFBundleShortVersionString</key>

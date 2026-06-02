@@ -38,7 +38,7 @@ struct ShelfItemView: View {
                         .foregroundStyle(.white, .secondary)
                 }
                 .buttonStyle(.plain)
-                .help("削除")
+                .help("Delete")
                 .padding(2)
             }
         }

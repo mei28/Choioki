@@ -40,4 +40,18 @@ public struct ShelfItem: Identifiable {
         self.fileURL = fileURL
         self.text = text
     }
+
+    /// 一覧タイルに表示する短いラベル。種別ごとに導出する。
+    /// file/image はファイル名、url はホスト、text は先頭行。
+    public var displayName: String {
+        switch kind {
+        case .file, .image:
+            return fileURL?.lastPathComponent ?? ""
+        case .url:
+            let raw = text ?? ""
+            return URL(string: raw)?.host ?? raw
+        case .text:
+            return (text ?? "").split(separator: "\n", maxSplits: 1).first.map(String.init) ?? ""
+        }
+    }
 }

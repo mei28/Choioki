@@ -1,5 +1,9 @@
 # Choioki
 
+<p align="center">
+  <img src="assets/hero.svg" alt="Choioki — a macOS menu bar shelf. Drag in, collect, drag out." width="100%">
+</p>
+
 A macOS menu bar shelf for temporarily holding files, inspired by Yoink and
 Dropover. Drag files in from anywhere, collect them, then drag them out
 together to a new place.

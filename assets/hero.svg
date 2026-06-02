@@ -1,0 +1,266 @@
+<svg width="1280" height="600" viewBox="0 0 1280 600" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif">
+  <defs>
+    <!-- Background gradient (macOS Tahoe-ish dark wallpaper) -->
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0a0e1c"/>
+      <stop offset="0.55" stop-color="#141a33"/>
+      <stop offset="1" stop-color="#1b1330"/>
+    </linearGradient>
+    <radialGradient id="glowAccent" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#3a86ff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#3a86ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowWarm" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#c879ff" stop-opacity="0.40"/>
+      <stop offset="1" stop-color="#c879ff" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Frosted glass panel -->
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.13"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.05"/>
+    </linearGradient>
+    <linearGradient id="accentChip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f93ff"/>
+      <stop offset="1" stop-color="#3a78ff"/>
+    </linearGradient>
+    <linearGradient id="fileBlue" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5aa0ff"/>
+      <stop offset="1" stop-color="#3f7fe0"/>
+    </linearGradient>
+    <linearGradient id="filePink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8fb1"/>
+      <stop offset="1" stop-color="#f06a93"/>
+    </linearGradient>
+    <linearGradient id="fileGreen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fe3a8"/>
+      <stop offset="1" stop-color="#43c285"/>
+    </linearGradient>
+    <linearGradient id="fileAmber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd166"/>
+      <stop offset="1" stop-color="#f0a93a"/>
+    </linearGradient>
+    <filter id="softShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feDropShadow dx="0" dy="14" stdDeviation="22" flood-color="#000000" flood-opacity="0.45"/>
+    </filter>
+    <filter id="cardShadow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#000000" flood-opacity="0.40"/>
+    </filter>
+    <filter id="blurBig" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="70"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1280" height="600" fill="url(#bg)"/>
+  <ellipse cx="880" cy="180" rx="340" ry="300" fill="url(#glowAccent)" filter="url(#blurBig)"/>
+  <ellipse cx="1080" cy="520" rx="320" ry="280" fill="url(#glowWarm)" filter="url(#blurBig)"/>
+  <!-- subtle grid dots -->
+  <g fill="#ffffff" opacity="0.04">
+    <circle cx="80" cy="500" r="2"/><circle cx="140" cy="540" r="2"/><circle cx="200" cy="500" r="2"/>
+    <circle cx="120" cy="470" r="2"/><circle cx="60" cy="540" r="2"/>
+  </g>
+
+  <!-- ============ LEFT: Brand / copy ============ -->
+  <g transform="translate(80, 150)">
+    <!-- menu bar pill mark -->
+    <g transform="translate(0,0)">
+      <rect x="0" y="0" width="58" height="58" rx="15" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.18"/>
+      <!-- tray.full SF-symbol-ish -->
+      <g transform="translate(13,15)" stroke="#dfe7ff" stroke-width="2.4" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M1 14 L1 22 A2 2 0 0 0 3 24 L29 24 A2 2 0 0 0 31 22 L31 14 L24 14 L21 18 L11 18 L8 14 Z"/>
+        <path d="M5 4 L27 4 L31 14 L1 14 Z" fill="#dfe7ff" fill-opacity="0.18"/>
+      </g>
+    </g>
+
+    <text x="78" y="26" fill="#ffffff" font-size="30" font-weight="700" letter-spacing="0.5">Choioki</text>
+    <text x="78" y="48" fill="#9fb0d6" font-size="14" font-weight="500" letter-spacing="2">MENU BAR FILE SHELF</text>
+
+    <text x="0" y="128" fill="#ffffff" font-size="48" font-weight="800">Stash your files</text>
+    <text x="0" y="184" fill="#ffffff" font-size="48" font-weight="800">for a sec.</text>
+
+    <text x="2" y="228" fill="#aab8dc" font-size="17" font-weight="500">Drag in. Collect. Drag out.</text>
+
+    <!-- feature rows -->
+    <g transform="translate(2, 268)" fill="#c6d2ee" font-size="15.5" font-weight="500">
+      <g>
+        <circle cx="11" cy="-5" r="11" fill="#3a78ff" fill-opacity="0.20"/>
+        <path d="M5 -5 l4 4 l8 -9" stroke="#6da3ff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="32" y="0">Gather from anywhere, drop it all at once</text>
+      </g>
+      <g transform="translate(0,40)">
+        <circle cx="11" cy="-5" r="11" fill="#3a78ff" fill-opacity="0.20"/>
+        <path d="M5 -5 l4 4 l8 -9" stroke="#6da3ff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="32" y="0">Copied to a temp folder — originals stay safe</text>
+      </g>
+      <g transform="translate(0,80)">
+        <circle cx="11" cy="-5" r="11" fill="#3a78ff" fill-opacity="0.20"/>
+        <path d="M5 -5 l4 4 l8 -9" stroke="#6da3ff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <text x="32" y="0">Multiple stacks keep your tasks apart</text>
+      </g>
+    </g>
+
+    <!-- badge -->
+    <g transform="translate(2, 392)">
+      <rect x="0" y="0" width="210" height="30" rx="15" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.14"/>
+      <circle cx="18" cy="15" r="4" fill="#43c285"/>
+      <text x="32" y="20" fill="#bcc8e6" font-size="13" font-weight="600">macOS 26 Tahoe · Liquid Glass</text>
+    </g>
+  </g>
+
+  <!-- ============ Menu bar + connector ============ -->
+  <g transform="translate(640, 56)">
+    <rect x="0" y="0" width="600" height="30" rx="8" fill="#ffffff" fill-opacity="0.07"/>
+    <!-- right side status icons -->
+    <g fill="#c6d2ee" opacity="0.7">
+      <circle cx="470" cy="15" r="3"/>
+      <rect x="496" y="9" width="16" height="12" rx="2" fill="none" stroke="#c6d2ee" stroke-width="1.6"/>
+      <text x="540" y="20" font-size="12" font-weight="600" fill="#c6d2ee">9:41</text>
+    </g>
+    <!-- active Choioki menu bar icon -->
+    <g transform="translate(420,7)">
+      <rect x="-6" y="-3" width="34" height="24" rx="6" fill="#3a78ff" fill-opacity="0.30"/>
+      <g transform="translate(0,2)" stroke="#eaf1ff" stroke-width="1.7" fill="none" stroke-linejoin="round" stroke-linecap="round">
+        <path d="M1 8 L1 13 A1.4 1.4 0 0 0 2.4 14.4 L19.6 14.4 A1.4 1.4 0 0 0 21 13 L21 8 L16 8 L14 11 L8 11 L6 8 Z"/>
+        <path d="M4 2 L18 2 L21 8 L1 8 Z" fill="#eaf1ff" fill-opacity="0.20"/>
+      </g>
+    </g>
+    <!-- connector triangle to popover -->
+    <path d="M427 23 l9 9 l9 -9 Z" fill="url(#glass)"/>
+  </g>
+
+  <!-- ============ The shelf popover ============ -->
+  <g transform="translate(800, 92)" filter="url(#softShadow)">
+    <rect x="0" y="0" width="332" height="404" rx="20" fill="url(#glass)" stroke="#ffffff" stroke-opacity="0.18"/>
+    <!-- inner subtle top highlight -->
+    <rect x="1" y="1" width="330" height="60" rx="19" fill="#ffffff" fill-opacity="0.03"/>
+
+    <!-- Header -->
+    <text x="20" y="36" fill="#ffffff" font-size="17" font-weight="600">Choioki</text>
+    <!-- trash -->
+    <g transform="translate(294,20)" stroke="#aeb9d8" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M2 4 H18"/>
+      <path d="M4 4 V17 A2 2 0 0 0 6 19 H14 A2 2 0 0 0 16 17 V4"/>
+      <path d="M7 4 V2 H13 V4"/>
+      <path d="M8 8 V15 M12 8 V15"/>
+    </g>
+
+    <!-- Tab bar -->
+    <g transform="translate(16, 56)">
+      <!-- active tab 1 -->
+      <rect x="0" y="0" width="40" height="26" rx="13" fill="url(#accentChip)" fill-opacity="0.9"/>
+      <text x="20" y="17" fill="#ffffff" font-size="12.5" font-weight="600" text-anchor="middle">1</text>
+      <circle cx="38" cy="2" r="8" fill="#7b86a6"/>
+      <text x="38" y="6" fill="#ffffff" font-size="9" font-weight="700" text-anchor="middle">4</text>
+      <!-- tab 2 -->
+      <rect x="52" y="0" width="40" height="26" rx="13" fill="#ffffff" fill-opacity="0.10"/>
+      <text x="72" y="17" fill="#c6d2ee" font-size="12.5" font-weight="500" text-anchor="middle">2</text>
+      <circle cx="90" cy="2" r="8" fill="#7b86a6"/>
+      <text x="90" y="6" fill="#ffffff" font-size="9" font-weight="700" text-anchor="middle">2</text>
+      <!-- + -->
+      <rect x="104" y="0" width="34" height="26" rx="13" fill="#ffffff" fill-opacity="0.10"/>
+      <path d="M121 7 V19 M115 13 H127" stroke="#c6d2ee" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+
+    <line x1="14" y1="98" x2="318" y2="98" stroke="#ffffff" stroke-opacity="0.12"/>
+
+    <!-- Item grid (2 columns x 2 rows) -->
+    <g transform="translate(20, 112)">
+      <!-- tile 1: doc -->
+      <g>
+        <rect x="0" y="0" width="142" height="124" rx="12" fill="url(#tile)" stroke="#ffffff" stroke-opacity="0.12"/>
+        <g transform="translate(54,22)">
+          <rect x="0" y="0" width="34" height="44" rx="5" fill="url(#fileBlue)"/>
+          <path d="M24 0 L34 10 L24 10 Z" fill="#ffffff" fill-opacity="0.35"/>
+          <rect x="7" y="20" width="20" height="2.6" rx="1.3" fill="#ffffff" fill-opacity="0.7"/>
+          <rect x="7" y="27" width="20" height="2.6" rx="1.3" fill="#ffffff" fill-opacity="0.55"/>
+          <rect x="7" y="34" width="13" height="2.6" rx="1.3" fill="#ffffff" fill-opacity="0.45"/>
+        </g>
+        <text x="71" y="104" fill="#d7deef" font-size="11" text-anchor="middle">report.pdf</text>
+      </g>
+      <!-- tile 2: image -->
+      <g transform="translate(150,0)">
+        <rect x="0" y="0" width="142" height="124" rx="12" fill="url(#tile)" stroke="#ffffff" stroke-opacity="0.12"/>
+        <g transform="translate(46,20)">
+          <rect x="0" y="0" width="50" height="44" rx="6" fill="url(#filePink)"/>
+          <circle cx="14" cy="14" r="5" fill="#ffffff" fill-opacity="0.85"/>
+          <path d="M4 40 L20 22 L31 34 L39 27 L46 40 Z" fill="#ffffff" fill-opacity="0.55"/>
+        </g>
+        <text x="71" y="104" fill="#d7deef" font-size="11" text-anchor="middle">photo.png</text>
+        <!-- hover delete x -->
+        <circle cx="130" cy="12" r="9" fill="#1a1f33" stroke="#ffffff" stroke-opacity="0.25"/>
+        <path d="M126 8 l8 8 M134 8 l-8 8" stroke="#ffd0d0" stroke-width="1.6" stroke-linecap="round"/>
+      </g>
+      <!-- tile 3: link/url -->
+      <g transform="translate(0,134)">
+        <rect x="0" y="0" width="142" height="124" rx="12" fill="url(#tile)" stroke="#ffffff" stroke-opacity="0.12"/>
+        <g transform="translate(54,24)" stroke="#ffffff" stroke-width="3.2" fill="none" stroke-linecap="round">
+          <rect x="-2" y="-2" width="38" height="38" rx="10" fill="url(#fileGreen)" stroke="none"/>
+          <path d="M11 22 a6 6 0 0 1 0 -10 l4 -4 a6 6 0 0 1 9 9" />
+          <path d="M23 12 a6 6 0 0 1 0 10 l-4 4 a6 6 0 0 1 -9 -9" />
+        </g>
+        <text x="71" y="104" fill="#d7deef" font-size="11" text-anchor="middle">apple.com</text>
+      </g>
+      <!-- tile 4: text -->
+      <g transform="translate(150,134)">
+        <rect x="0" y="0" width="142" height="124" rx="12" fill="url(#tile)" stroke="#ffffff" stroke-opacity="0.12"/>
+        <g transform="translate(50,22)">
+          <rect x="0" y="0" width="42" height="46" rx="6" fill="url(#fileAmber)"/>
+          <rect x="8" y="10" width="26" height="2.8" rx="1.4" fill="#7a5a14"/>
+          <rect x="8" y="18" width="26" height="2.8" rx="1.4" fill="#7a5a14" opacity="0.8"/>
+          <rect x="8" y="26" width="26" height="2.8" rx="1.4" fill="#7a5a14" opacity="0.7"/>
+          <rect x="8" y="34" width="16" height="2.8" rx="1.4" fill="#7a5a14" opacity="0.6"/>
+        </g>
+        <text x="71" y="104" fill="#d7deef" font-size="11" text-anchor="middle">notes.txt</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ============ Drag IN (cards flying into shelf) ============ -->
+  <g opacity="0.96">
+    <!-- incoming card 1 -->
+    <g transform="translate(560,250) rotate(-9)" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="74" height="64" rx="12" fill="url(#fileBlue)"/>
+      <path d="M52 0 L74 22 L52 22 Z" fill="#ffffff" fill-opacity="0.35"/>
+      <rect x="12" y="30" width="34" height="3.4" rx="1.7" fill="#ffffff" fill-opacity="0.75"/>
+      <rect x="12" y="40" width="34" height="3.4" rx="1.7" fill="#ffffff" fill-opacity="0.6"/>
+      <rect x="12" y="50" width="22" height="3.4" rx="1.7" fill="#ffffff" fill-opacity="0.5"/>
+    </g>
+    <!-- incoming card 2 (ghost) -->
+    <g transform="translate(500,330) rotate(-6)" opacity="0.45" filter="url(#cardShadow)">
+      <rect x="0" y="0" width="64" height="56" rx="11" fill="url(#filePink)"/>
+      <circle cx="18" cy="18" r="6" fill="#ffffff" fill-opacity="0.85"/>
+      <path d="M6 50 L26 28 L40 42 L50 34 L60 50 Z" fill="#ffffff" fill-opacity="0.55"/>
+    </g>
+    <!-- motion arrow in -->
+    <path d="M520 220 q120 -40 250 30" stroke="#6da3ff" stroke-width="2.4" fill="none" stroke-dasharray="2 9" stroke-linecap="round" opacity="0.8"/>
+    <path d="M762 244 l14 12 l-18 5 Z" fill="#6da3ff" opacity="0.9"/>
+  </g>
+
+  <!-- ============ Drag OUT (to Finder) ============ -->
+  <g>
+    <path d="M1136 300 q40 30 30 96" stroke="#c879ff" stroke-width="2.4" fill="none" stroke-dasharray="2 9" stroke-linecap="round" opacity="0.8"/>
+    <!-- outgoing stack of cards -->
+    <g transform="translate(1140,392)" filter="url(#cardShadow)">
+      <rect x="10" y="8" width="70" height="60" rx="12" fill="url(#fileGreen)" opacity="0.55"/>
+      <rect x="4" y="4" width="70" height="60" rx="12" fill="url(#fileAmber)" opacity="0.8"/>
+      <g>
+        <rect x="-2" y="0" width="70" height="60" rx="12" fill="url(#fileBlue)"/>
+        <path d="M46 0 L68 22 L46 22 Z" fill="#ffffff" fill-opacity="0.35"/>
+        <rect x="10" y="30" width="32" height="3.2" rx="1.6" fill="#ffffff" fill-opacity="0.75"/>
+        <rect x="10" y="40" width="32" height="3.2" rx="1.6" fill="#ffffff" fill-opacity="0.6"/>
+      </g>
+      <!-- count badge -->
+      <circle cx="66" cy="4" r="13" fill="#ff3b5c"/>
+      <text x="66" y="9" fill="#ffffff" font-size="14" font-weight="800" text-anchor="middle">4</text>
+    </g>
+    <!-- Finder hint -->
+    <g transform="translate(1126,476)">
+      <rect x="0" y="0" width="118" height="30" rx="8" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.14"/>
+      <text x="59" y="20" fill="#cdb8ee" font-size="13" font-weight="600" text-anchor="middle">→ Finder</text>
+    </g>
+  </g>
+</svg>

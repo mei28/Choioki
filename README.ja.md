@@ -1,5 +1,9 @@
 # Choioki
 
+<p align="center">
+  <img src="assets/hero.svg" alt="Choioki — ファイルの、ちょい置き。メニューバー常駐のファイルシェルフ" width="100%">
+</p>
+
 ファイルを一時的に置いておく macOS メニューバー常駐アプリ。Yoink / Dropover に
 インスパイアされた個人用ツール。あちこちからファイルをドラッグして集め、あとで
 まとめて別の場所へ出すためのシェルフです。
